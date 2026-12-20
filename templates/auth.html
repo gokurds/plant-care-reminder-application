@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block public_content %}
+<div class="auth-page"><a class="brand auth-brand" href="{{ url_for('home') }}"><span class="brand-icon">✿</span><span>plantful<span class="brand-dot">.</span></span></a><div class="auth-card"><div class="auth-mark">♧</div><div class="eyebrow">YOUR GARDEN, YOUR WAY</div><h1>{{ page_title }}</h1><p class="auth-subtitle">{% if form_action == 'register' %}Create a free account and make room for more green.{% else %}Your plants have been waiting for you.{% endif %}</p>
+  <form method="post" action="{{ url_for(form_action) }}" class="stack-form"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {% if form_action == 'register' %}<label>Your name<input name="name" autocomplete="name" maxlength="80" placeholder="e.g. Alex Green" required value="{{ request.form.get('name', '') }}"></label>{% endif %}
+    <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required value="{{ request.form.get('email', '') }}"></label>
+    <label>Password<input name="password" type="password" autocomplete="{{ 'new-password' if form_action == 'register' else 'current-password' }}" minlength="{{ 8 if form_action == 'register' else 1 }}" placeholder="{% if form_action == 'register' %}At least 8 characters{% else %}Your password{% endif %}" required></label>
+    <button class="button button-green button-full" type="submit">{{ 'Create my account' if form_action == 'register' else 'Log in to my garden' }} <span>→</span></button>
+  </form><p class="auth-switch">{% if form_action == 'register' %}Already growing with us? <a href="{{ url_for('login') }}">Log in</a>{% else %}New to Plantful? <a href="{{ url_for('register') }}">Create an account</a>{% endif %}</p></div><p class="auth-foot">🌿 Take it one leaf at a time.</p></div>
+{% endblock %}

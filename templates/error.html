@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}{{ code }}{% endblock %}
+{% block public_content %}<div class="error-page"><span>🌿</span><div class="eyebrow">A SMALL DETOUR</div><h1>{{ code }} · {{ title }}</h1><p>{{ message }}</p><a class="button button-green" href="{{ url_for('home') }}">Back to home</a></div>{% endblock %}

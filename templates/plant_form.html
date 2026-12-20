@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit plant' if plant else 'Add a plant' }}{% endblock %}
+{% block breadcrumb %}{{ 'Edit plant' if plant else 'Add a plant' }}{% endblock %}
+{% block content %}
+<section class="welcome-row"><div><div class="eyebrow">MAKE THEM FEEL AT HOME</div><h1>{{ 'A little update' if plant else 'Meet your new plant' }} <span class="wave">🌱</span></h1><p>{{ 'Keep your plant details fresh.' if plant else 'Add a few details so we can help you care for it.' }}</p></div></section>
+<section class="form-panel"><form method="post" enctype="multipart/form-data" class="plant-form"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="form-section-title"><span>01</span><div><h2>Plant details</h2><p>Give your leafy friend a name and a home.</p></div></div>
+  <div class="form-grid"><label>Plant name <span class="required">*</span><input name="name" maxlength="100" required placeholder="e.g. Monstera" value="{{ form.get('name', '') }}"></label><label>Category <span class="required">*</span><select name="category" required>{% for category in plant_categories %}<option value="{{ category }}" {{ 'selected' if form.get('category') == category else '' }}>{{ category }}</option>{% endfor %}</select></label>
+  <label class="full-field">Plant photo <span class="optional">(optional · max 5 MB)</span><input type="file" name="image" accept=".png,.jpg,.jpeg,.gif,.webp,image/*">{% if plant and plant.image_filename %}<small>Current photo: {{ plant.image_filename }}</small>{% endif %}</label>
+  <label>Water every <span class="required">*</span><div class="input-with-suffix"><input type="number" name="watering_frequency" min="1" max="365" required value="{{ form.get('watering_frequency', 7) }}"><span>days</span></div></label>
+  {% if not plant %}<label>First watering reminder <span class="required">*</span><input type="datetime-local" name="first_watering" required value="{{ form.get('first_watering', '') }}"></label>{% endif %}
+  <label class="full-field">A little about this plant <span class="optional">(optional)</span><textarea name="description" rows="4" maxlength="1000" placeholder="Where did you get it? What does it like?">{{ form.get('description', '') }}</textarea></label></div>
+  <div class="form-actions"><a class="button button-quiet" href="{{ url_for('plant_detail', plant_id=plant.id) if plant else url_for('plants') }}">Cancel</a><button type="submit" class="button button-green">{{ 'Save changes' if plant else 'Add to my garden' }} <span>→</span></button></div>
+</form></section>
+{% endblock %}
